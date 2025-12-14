@@ -1,3 +1,4 @@
+# Live App: https://gitgrade-rojoj7mqe-saincode-3046s-projects.vercel.app/
 # RepoScore
 
 A minimal full-stack app that scores a public GitHub repository, returns a Bronze/Silver/Gold rating, a short summary, and a personalized roadmap. Built with Node.js + Express and vanilla HTML/CSS/JS.
@@ -101,7 +102,13 @@ Response (example):
 
 ## Deployment Notes
 - Static frontend can be served by any static host; the API can be deployed as a Node server or adapted to serverless.
-- For Vercel: move the analyzer to `api/analyze-repo.js`, add a rewrite in `vercel.json`, and keep `public/` for static assets.
+- Vercel (serverless) ready:
+  - We include `api/analyze-repo.js` and `vercel.json` that rewrites `/analyze-repo` to the function.
+  - Steps:
+    1. Push to GitHub.
+    2. Create a project in Vercel and import the repo.
+    3. Deploy — static files served from `public/`, API at `/api/analyze-repo` (or `/analyze-repo` via rewrite).
+    4. Optional: set `GITHUB_TOKEN` as an environment variable for higher rate limits.
 
 ## Limitations
 - Unauthenticated GitHub API may hit rate limits under load.

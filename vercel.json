@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/analyze-repo", "destination": "/api/analyze-repo" }
+  ],
+  "cleanUrls": true
+}
