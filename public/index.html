@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepoScore</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section class="landing-cover">
+    <div class="cover-inner">
+      <p class="cover-kicker">AI + Code Analysis</p>
+      <h1>RepoScore</h1>
+      <p class="cover-lede">A minimal mirror for your public GitHub repo: score, rating, summary, and a mentor-style roadmap.</p>
+      <a class="btn-primary" href="#core">Get started</a>
+    </div>
+  </section>
+
+  <main class="page" id="core">
+    <header class="topbar">
+      <div class="brand">RepoScore</div>
+      <a class="btn-ghost" href="#analyze-form">Analyze a repo</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>RepoScore</h1>
+        <p class="lede">Paste any public GitHub repo, get an instant score, rating, and roadmap.</p>
+        <form id="analyze-form" class="panel">
+          <label for="repo-url">GitHub repository URL</label>
+          <div class="input-row">
+            <input id="repo-url" name="repo-url" type="url" placeholder="https://github.com/owner/repo" required>
+            <button id="analyze-btn" type="submit">Analyze</button>
+          </div>
+          <p id="status" class="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="landing-grid">
+      <div class="card feature">
+        <p class="label">What it does</p>
+        <h3>AI-flavored code mirror</h3>
+        <p class="muted">We pull public GitHub signals and turn them into a score, rating, summary, and roadmap that feels like a mentor’s note.</p>
+      </div>
+      <div class="card feature">
+        <p class="label">Signals we scan</p>
+        <ul class="bullets">
+          <li>README presence and freshness</li>
+          <li>Commits and activity</li>
+          <li>Languages and structure depth</li>
+          <li>Tests and folders in the root</li>
+        </ul>
+      </div>
+      <div class="card feature">
+        <p class="label">Quick path</p>
+        <ol class="steps">
+          <li>Paste a public GitHub repo URL</li>
+          <li>Hit Analyze to fetch signals</li>
+          <li>Read your score, rating, and roadmap</li>
+        </ol>
+        <a class="btn-primary" href="#analyze-form">Get my score</a>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="card">
+        <div class="score-block">
+          <p class="label">Score</p>
+          <p class="score" id="score">--</p>
+          <span class="badge" id="rating">--</span>
+        </div>
+        <p class="summary" id="summary">Run an analysis to see insights.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">Roadmap</div>
+        <ul id="roadmap" class="roadmap"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
